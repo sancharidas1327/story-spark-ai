@@ -84,7 +84,7 @@ async function generateWithAnthropic(prompt: string): Promise<string> {
 
 async function generateWithGemini(prompt: string): Promise<string> {
   const model  = genAI.getGenerativeModel({ model: GEMINI_MODEL });
-  const result = await model.generateContent(prompt);
+  const result = await model.generateContent(prompt, { timeout: 10000 });
   const text   = result.response.text();
 
   if (!text) throw new Error("Gemini returned an empty response");

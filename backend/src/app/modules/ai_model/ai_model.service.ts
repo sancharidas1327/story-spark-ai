@@ -57,7 +57,8 @@ const mapGenerationError = (error: unknown, message: string): never => {
   }
 
   const errorMsg = error instanceof Error ? error.message : String(error);
-  throw new ApiError(httpStatus.BAD_GATEWAY, `${message} (${errorMsg})`);
+  console.error("[AI Generation Error] Detailed error:", errorMsg);
+  throw new ApiError(httpStatus.BAD_GATEWAY, message);
 };
 
 // Bug fix 1: quota.lifecycle owns rollback — no manual User.updateOne needed.
